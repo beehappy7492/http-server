@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Demo — JH/1.0</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    pre {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 6px;
+      padding: 1.25rem;
+      font-size: .82rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      color: #a6e3a1;
+    }
+    .kw  { color: #89b4fa; }
+    .cmt { color: #45475a; }
+    h2   { font-size: 1rem; color: #6c7086; margin-bottom: .75rem; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">JH/1.0</span>
+    <h1>Route Handler <span class="dim">demo</span></h1>
+    <p class="sub"><a href="/" style="color:var(--accent);text-decoration:none">← back</a></p>
+  </header>
+
+  <section>
+    <h2>Request parsing</h2>
+    <pre><span class="kw">char</span> method[8], rawpath[512], ver[16];
+sscanf(req, <span style="color:#f38ba8">"%7s %511s %15s"</span>, method, rawpath, ver);
+
+<span class="cmt">// strip query string</span>
+<span class="kw">char</span>* qs = strchr(rawpath, <span style="color:#f38ba8">'?'</span>);
+<span class="kw">if</span> (qs) *qs = 0;
+
+<span class="cmt">// block directory traversal</span>
+<span class="kw">if</span> (strstr(urlpath, <span style="color:#f38ba8">".."</span>)) {
+    send_error(client, 403, <span style="color:#f38ba8">"Forbidden"</span>);
+    <span class="kw">return</span>;
+}</pre>
+  </section>
+
+  <footer>
+    Serving on <code>localhost:8080</code>
+  </footer>
+</body>
+</html>

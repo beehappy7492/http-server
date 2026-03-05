@@ -1,0 +1,6 @@
+{
+  "server": "JH/1.0",
+  "language": "C",
+  "features": ["static files", "directory listing", "MIME types", "persistent connections"],
+  "port": 8080
+}
